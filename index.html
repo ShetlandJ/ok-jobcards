@@ -1,0 +1,680 @@
+<title>Ocean Kinetics — Job Cards</title>
+<style>
+:root{
+  --ok-blue:#004b99;
+  --ok-blue-deep:#003a77;
+  --ok-green:#7ab92b;
+  --ok-sky:#0e9bd8;
+  --ok-orange:#eb5b25;
+  --ground:#eef1f4;
+  --panel:#ffffff;
+  --panel-2:#f5f7fa;
+  --line:#d8dfe6;
+  --ink:#14283f;
+  --ink-2:#4a5d72;
+  --ink-3:#7d8ea0;
+  --chip:#e4eaf0;
+  --chip-on:#004b99;
+  --chip-on-ink:#ffffff;
+  --shadow:0 1px 3px rgba(20,40,63,.08),0 4px 16px rgba(20,40,63,.06);
+  --focus:#0e9bd8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0d1622;
+    --panel:#152234;
+    --panel-2:#1b2b40;
+    --line:#2a3d54;
+    --ink:#e8eef5;
+    --ink-2:#a9bbce;
+    --ink-3:#6f8399;
+    --chip:#22364d;
+    --chip-on:#2f7fd4;
+    --ok-blue:#2f7fd4;
+    --ok-blue-deep:#1c5fa8;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="light"]{
+  --ground:#eef1f4; --panel:#ffffff; --panel-2:#f5f7fa; --line:#d8dfe6;
+  --ink:#14283f; --ink-2:#4a5d72; --ink-3:#7d8ea0; --chip:#e4eaf0; --chip-on:#004b99;
+  --ok-blue:#004b99; --ok-blue-deep:#003a77;
+  --shadow:0 1px 3px rgba(20,40,63,.08),0 4px 16px rgba(20,40,63,.06);
+}
+:root[data-theme="dark"]{
+  --ground:#0d1622; --panel:#152234; --panel-2:#1b2b40; --line:#2a3d54;
+  --ink:#e8eef5; --ink-2:#a9bbce; --ink-3:#6f8399; --chip:#22364d; --chip-on:#2f7fd4;
+  --ok-blue:#2f7fd4; --ok-blue-deep:#1c5fa8;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+.din{font-family:Bahnschrift,"DIN Alternate","Franklin Gothic Medium","Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+
+/* ---------- shell ---------- */
+.app{display:flex;min-height:100vh}
+.side{
+  width:218px;flex:none;background:linear-gradient(180deg,var(--ok-blue-deep),var(--ok-blue) 55%);
+  color:#fff;display:flex;flex-direction:column;padding:20px 0;position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:0 18px 18px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
+.brand svg{flex:none}
+.brand-name{font-family:Bahnschrift,"DIN Alternate","Franklin Gothic Medium",sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.15;text-transform:uppercase}
+.brand-name small{display:block;font-size:10px;font-weight:400;letter-spacing:.18em;color:#9fd4f2}
+.nav{display:flex;flex-direction:column;gap:2px;padding:0 10px}
+.nav button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#cfe2f5;
+  padding:9px 12px;border-radius:6px;font-size:14px;letter-spacing:.02em;
+}
+.nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav button.on{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
+.nav button.soon{opacity:.45;cursor:default}
+.nav .tag{margin-left:auto;font-size:9px;letter-spacing:.1em;border:1px solid rgba(255,255,255,.4);border-radius:3px;padding:1px 5px}
+.nav svg{flex:none;opacity:.9}
+.side-foot{margin-top:auto;padding:14px 18px 0;font-size:11px;color:#9fd4f2;border-top:1px solid rgba(255,255,255,.18)}
+.side-foot b{display:block;color:#fff;font-weight:600}
+
+.main{flex:1;min-width:0;padding:26px 30px 60px}
+.topbar{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-family:Bahnschrift,"DIN Alternate","Franklin Gothic Medium",sans-serif;font-size:24px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.topbar .sub{color:var(--ink-2);font-size:13px}
+.topbar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- shared bits ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.quoted{background:color-mix(in srgb,var(--ok-sky) 14%,transparent);color:var(--ok-sky)}
+.pill.progress{background:color-mix(in srgb,var(--ok-blue) 13%,transparent);color:var(--ok-blue)}
+.pill.qa{background:color-mix(in srgb,#b98a2b 16%,transparent);color:#b98a2b}
+.pill.complete{background:color-mix(in srgb,var(--ok-green) 16%,transparent);color:#589021}
+.pill.overdue{background:color-mix(in srgb,var(--ok-orange) 14%,transparent);color:var(--ok-orange)}
+:root[data-theme="dark"] .pill.complete, .dark-complete{color:var(--ok-green)}
+@media (prefers-color-scheme: dark){ .pill.complete{color:var(--ok-green)} }
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;
+  padding:7px 14px;font-size:13.5px;font-weight:600;display:inline-flex;gap:7px;align-items:center;
+}
+.btn:hover{border-color:var(--ok-blue);color:var(--ok-blue)}
+.btn.primary{background:var(--ok-blue);border-color:var(--ok-blue);color:#fff}
+.btn.primary:hover{background:var(--ok-blue-deep)}
+.btn.go{background:var(--ok-green);border-color:var(--ok-green);color:#fff}
+.btn.go:hover{filter:brightness(.93)}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- board ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:14px 16px}
+.stat .eyebrow{margin-bottom:2px}
+.stat .v{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:28px;font-weight:700;line-height:1.1}
+.stat .v small{font-size:13px;color:var(--ink-3);font-weight:400}
+.stat.warn .v{color:var(--ok-orange)}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.fchip{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:20px;padding:4px 13px;font-size:12.5px;font-weight:600}
+.fchip.on{background:var(--ok-blue);border-color:var(--ok-blue);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--panel-2)}
+td .jobno{font-weight:700;color:var(--ok-blue)}
+td .desc{color:var(--ink-2);font-size:13px;display:block;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.due-over{color:var(--ok-orange);font-weight:700}
+.owner{display:inline-flex;align-items:center;gap:7px}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--chip);color:var(--ink-2);font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.03em}
+
+/* ---------- job card ---------- */
+.jc-head{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;flex-wrap:wrap;margin-bottom:16px}
+.jc-head .idblock .jobno-big{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--ok-blue)}
+.jc-head .idblock .jdesc{font-size:15px;color:var(--ink);max-width:420px}
+.jc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,max-content));gap:6px 28px;margin-left:auto}
+.jc-meta div .eyebrow{display:block}
+.jc-meta div .mv{font-weight:600;font-size:14px}
+.jc-meta a{color:var(--ok-sky);text-decoration:none;font-weight:600}
+.jc-meta a:hover{text-decoration:underline}
+.cols{display:grid;grid-template-columns:minmax(380px,7fr) minmax(320px,5fr);gap:16px;align-items:start}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+.card-sec{padding:18px 20px;margin-bottom:16px}
+.card-sec h2{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.card-sec h2 .count{margin-left:auto;font-size:12px;color:var(--ink-3);letter-spacing:.02em;text-transform:none;font-weight:400}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:19px;height:19px;margin-top:2px;accent-color:var(--ok-green);flex:none;cursor:pointer}
+.task .t-body{flex:1;min-width:0}
+.task .t-name{font-weight:500}
+.task.done .t-name{color:var(--ink-3);text-decoration:line-through}
+.task .t-sig{font-size:12px;color:var(--ink-3)}
+.task .t-sig b{color:var(--ok-green);font-weight:600}
+.task .t-num{font-family:Bahnschrift,"DIN Alternate",sans-serif;color:var(--ink-3);font-weight:700;width:18px;text-align:right;flex:none;padding-top:1px}
+.addtask{display:flex;gap:8px;margin-top:10px}
+.addtask input{flex:1;padding:7px 10px}
+.progressbar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin-bottom:12px}
+.progressbar i{display:block;height:100%;background:var(--ok-green);border-radius:3px;transition:width .25s}
+
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:7px}
+.rk{
+  border:1px solid var(--line);background:var(--panel-2);border-radius:5px;padding:6px 9px;text-align:left;
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);line-height:1.3;
+  display:flex;flex-direction:column;gap:1px;
+}
+.rk small{font-size:9.5px;color:var(--ink-3);letter-spacing:.08em;font-weight:700}
+.rk.on{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-ink)}
+.rk.on small{color:color-mix(in srgb,var(--chip-on-ink) 70%,transparent)}
+.risk-note{font-size:12.5px;color:var(--ink-3);margin-top:10px}
+
+.sig-row{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.sig-row:last-child{border-bottom:0}
+.sig-row .avatar{width:30px;height:30px;font-size:12px}
+.sig-row .s-name{font-weight:600}
+.sig-row .s-role{font-size:12px;color:var(--ink-3)}
+.sig-row .s-act{margin-left:auto}
+.signed{color:var(--ok-green);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn.sm{padding:4px 11px;font-size:12.5px}
+textarea.notes{width:100%;min-height:88px;padding:10px 12px;resize:vertical;background:var(--panel-2)}
+.qa-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.qa-seg button{border:0;background:var(--panel);padding:5px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2);border-right:1px solid var(--line)}
+.qa-seg button:last-child{border-right:0}
+.qa-seg button.on{background:var(--ok-blue);color:#fff}
+
+/* ---------- quote ---------- */
+.q-layout{display:grid;grid-template-columns:minmax(430px,8fr) minmax(280px,4fr);gap:16px;align-items:start}
+@media(max-width:1100px){.q-layout{grid-template-columns:1fr}}
+.q-sec{margin-bottom:14px}
+.q-sec-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.q-sec-head h3{font-family:Bahnschrift,"DIN Alternate",sans-serif;margin:0;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.q-sec-head .subtotal{margin-left:auto;font-weight:700}
+.q-table{width:100%}
+.q-table th{padding:8px 10px}
+.q-table td{padding:6px 10px}
+.q-table input{width:100%;padding:5px 8px;background:var(--panel-2)}
+.q-table input.n{text-align:right;font-variant-numeric:tabular-nums}
+.q-table td.calc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.q-table .desc-col{min-width:220px}
+.q-addline{margin:10px 16px 14px}
+.q-summary{position:sticky;top:20px}
+.q-summary .inner{padding:18px 20px}
+.q-summary h2{font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+.q-sumline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.q-sumline span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.q-total{display:flex;justify-content:space-between;padding:14px 0 4px;font-family:Bahnschrift,"DIN Alternate",sans-serif;font-size:19px;font-weight:700}
+.q-total span:last-child{color:var(--ok-blue);font-variant-numeric:tabular-nums}
+.q-meta{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px}
+.q-meta .eyebrow{display:block}
+.q-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.q-actions .btn{justify-content:center}
+.hint{font-size:12px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);opacity:0;
+  background:var(--ink);color:var(--ground);padding:10px 20px;border-radius:6px;font-weight:600;font-size:14px;
+  transition:transform .3s,opacity .3s;box-shadow:var(--shadow);z-index:50;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media(max-width:820px){
+  .side{position:fixed;left:0;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;align-items:center;padding:8px 10px;z-index:40}
+  .brand,.side-foot{display:none}
+  .nav{flex-direction:row;width:100%;justify-content:space-around;padding:0}
+  .nav .tag{display:none}
+  .main{padding:18px 14px 90px}
+  .jc-meta{margin-left:0}
+}
+</style>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="58 37" stroke-linecap="round" transform="rotate(-50 17 17)"/>
+        <circle cx="17" cy="17" r="8.5" fill="none" stroke="#7ab92b" stroke-width="2.6" stroke-dasharray="33 21" stroke-linecap="round" transform="rotate(115 17 17)"/>
+      </svg>
+      <div class="brand-name">Ocean Kinetics<small>Job Control</small></div>
+    </div>
+    <nav class="nav">
+      <button class="on" data-nav="board">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="9" rx="1"/><rect x="9" y="1" width="6" height="5" rx="1"/><rect x="9" y="8" width="6" height="7" rx="1"/><rect x="1" y="12" width="6" height="3" rx="1"/></svg>
+        Job Board</button>
+      <button data-nav="jobcard">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="12" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Job Card</button>
+      <button data-nav="quote">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 7 7h-7z" opacity=".55"/><path d="M9.5 0a6.5 6.5 0 0 1 6.5 6.5h-6.5z"/></svg>
+        Quotes</button>
+      <button class="soon" tabindex="-1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-4.5 6-4.5s6 1.5 6 4.5z"/></svg>
+        Customers <span class="tag">soon</span></button>
+      <button class="soon" tabindex="-1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 14V8m4 6V4m4 10V6m4 8V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        Reports <span class="tag">soon</span></button>
+    </nav>
+    <div class="side-foot"><b>Concept mock-up</b>No data is saved — everything here is illustrative.</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ BOARD ============ -->
+    <section class="view on" id="view-board">
+      <div class="topbar">
+        <h1>Job Board</h1>
+        <span class="sub">Everything on the go, at a glance — Lerwick workshop &amp; site</span>
+        <div class="right"><button class="btn primary" onclick="showView('quote')">+ New Quote</button></div>
+      </div>
+
+      <div class="stats">
+        <div class="panel stat"><span class="eyebrow">Live jobs</span><div class="v din">9</div></div>
+        <div class="panel stat"><span class="eyebrow">Awaiting approval</span><div class="v din">3</div></div>
+        <div class="panel stat warn"><span class="eyebrow">Due this week</span><div class="v din">4 <small>· 1 overdue</small></div></div>
+        <div class="panel stat"><span class="eyebrow">Quoted this month</span><div class="v din num">£38,410</div></div>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="fchip on" data-f="all">All</button>
+        <button class="fchip" data-f="quoted">Quoted</button>
+        <button class="fchip" data-f="progress">In Progress</button>
+        <button class="fchip" data-f="qa">QA / Inspection</button>
+        <button class="fchip" data-f="complete">Complete</button>
+      </div>
+
+      <div class="panel tablewrap">
+        <table id="jobtable">
+          <thead><tr>
+            <th>Job No</th><th>Customer / Description</th><th>Owner</th><th>QA</th><th>Due</th><th>Status</th><th class="num" style="text-align:right">Value</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ JOB CARD ============ -->
+    <section class="view" id="view-jobcard">
+      <div class="topbar">
+        <h1>Job Card</h1>
+        <span class="sub">Digital version of the workshop sheet — signed off from the floor</span>
+        <div class="right">
+          <button class="btn" onclick="toast('PDF exported — same layout as the printed card')">Print / PDF</button>
+          <button class="btn go" onclick="toast('Job marked complete — ready to invoice')">Mark Complete</button>
+        </div>
+      </div>
+
+      <div class="panel jc-head">
+        <div class="idblock">
+          <div class="jobno-big" id="jc-no">P-25656</div>
+          <div class="jdesc" id="jc-desc">Replace door flashings and threshold cover plate</div>
+          <div style="margin-top:8px"><span class="pill progress">In Progress</span></div>
+        </div>
+        <div class="jc-meta">
+          <div><span class="eyebrow">Customer</span><span class="mv" id="jc-cust">Serco NorthLink</span></div>
+          <div><span class="eyebrow">Contact</span><span class="mv">Chief Officer, Hjaltland</span></div>
+          <div><span class="eyebrow">Client PO</span><span class="mv num">PO-4102891987</span></div>
+          <div><span class="eyebrow">Quote Ref</span><span class="mv"><a href="#" onclick="showView('quote');return false" id="jc-qref">PW1874</a></span></div>
+          <div><span class="eyebrow">Job Owner</span><span class="mv">P. Wilson</span></div>
+          <div><span class="eyebrow">Material</span><span class="mv">Galv sheet</span></div>
+          <div><span class="eyebrow">Due Date</span><span class="mv num">30 Jul 2026</span></div>
+          <div><span class="eyebrow">QA Level</span>
+            <span class="qa-seg" role="group" aria-label="QA level">
+              <button class="on">Minimal</button><button>Basic</button><button>Full</button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="panel card-sec">
+            <h2>Job Tasks <span class="count" id="task-count"></span></h2>
+            <div class="progressbar"><i id="task-bar"></i></div>
+            <div id="tasklist"></div>
+            <div class="addtask">
+              <input type="text" id="newtask" placeholder="Add a task…" aria-label="New task">
+              <button class="btn" onclick="addTask()">Add</button>
+            </div>
+          </div>
+
+          <div class="panel card-sec">
+            <h2>Toolbox Talk — Signatures <span class="count">tap to sign on the workshop tablet</span></h2>
+            <div id="siglist"></div>
+          </div>
+
+          <div class="panel card-sec">
+            <h2>Notes</h2>
+            <textarea class="notes" placeholder="Anything the next shift needs to know…">Threshold plate to be templated on board before cutting — access via crew gangway, check sailing times with the mate.</textarea>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel card-sec">
+            <h2>Risk Assessment <span class="count" id="risk-count"></span></h2>
+            <div class="risk-grid" id="riskgrid"></div>
+            <div class="risk-note">Tap the hazards that apply — the selected OKL assessments attach to the printed card automatically, and the toolbox talk can’t be signed until at least one is picked.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE ============ -->
+    <section class="view" id="view-quote">
+      <div class="topbar">
+        <h1>Quote Builder</h1>
+        <span class="sub">Cost build-up on the left, client summary on the right — totals live as you type</span>
+        <div class="right"><button class="btn" onclick="toast('Client PDF generated — summary page only, build-up stays internal')">Client PDF</button></div>
+      </div>
+
+      <div class="q-layout">
+        <div id="q-sections"><!-- sections rendered by JS --></div>
+
+        <div class="q-summary">
+          <div class="panel">
+            <div class="q-meta">
+              <div><span class="eyebrow">Our Ref</span><b>PW1876</b></div>
+              <div><span class="eyebrow">Type</span><b>Quotation</b></div>
+              <div><span class="eyebrow">Client</span><b>S&amp;JD Robertson (North Air)</b></div>
+              <div><span class="eyebrow">Attn</span><b>Neil Taylor</b></div>
+              <div><span class="eyebrow">From</span><b>Paul Wilson</b></div>
+              <div><span class="eyebrow">Validity</span><b>30 days</b></div>
+              <div style="grid-column:1/-1"><span class="eyebrow">Project</span><b>Hire of tank entry team and equipment</b></div>
+            </div>
+            <div class="inner">
+              <h2>Summary</h2>
+              <div id="q-sumlines"></div>
+              <div class="q-total"><span>Total (ex VAT)</span><span id="q-grand" class="num">£0</span></div>
+              <div class="q-actions">
+                <button class="btn primary" onclick="raiseJobCard()">Raise Job Card from Quote →</button>
+                <button class="btn" onclick="toast('Quote emailed to neil.taylor@northair.co.uk')">Send to Client</button>
+              </div>
+              <p class="hint">Approving a quote carries the ref, client, PO and scope straight onto a new job card — no retyping.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------------- data ---------------- */
+const jobs = [
+  {no:"P-25656", cust:"Serco NorthLink", desc:"Replace door flashings and threshold cover plate — MV Hjaltland", owner:"PW", ownerName:"P. Wilson", qa:"Minimal", due:"30 Jul", status:"progress", val:4715},
+  {no:"P-25661", cust:"Lerwick Port Authority", desc:"Fabricate and fit new fender brackets, Holmsgarth berth 3", owner:"JM", ownerName:"J. Manson", qa:"Basic", due:"10 Jul", status:"progress", val:8240},
+  {no:"P-25648", cust:"Scottish Sea Farms", desc:"Repair feed barge crane pedestal — weld and NDT", owner:"PW", ownerName:"P. Wilson", qa:"Full", due:"03 Jul", status:"qa", val:6180, over:true},
+  {no:"P-25663", cust:"S&JD Robertson (North Air)", desc:"Hire of tank entry team and equipment, 2 day hire", owner:"PW", ownerName:"P. Wilson", qa:"Minimal", due:"—", status:"quoted", val:4715},
+  {no:"P-25659", cust:"Peterson SBS", desc:"Machine new stern gland follower, supply and fit", owner:"DR", ownerName:"D. Robertson", qa:"Basic", due:"17 Jul", status:"progress", val:3390},
+  {no:"P-25652", cust:"Shetland Islands Council", desc:"Galvanised handrails for Toft pier steps — supply only", owner:"JM", ownerName:"J. Manson", qa:"Minimal", due:"24 Jul", status:"quoted", val:2150},
+  {no:"P-25644", cust:"Ocean Farm Services", desc:"Pressure test and recertify deck crane hydraulics", owner:"DR", ownerName:"D. Robertson", qa:"Full", due:"08 Jul", status:"qa", val:1980},
+  {no:"P-25638", cust:"Malakoff Ltd", desc:"Plasma cut and fold ballast tank access covers ×6", owner:"PW", ownerName:"P. Wilson", qa:"Basic", due:"Done", status:"complete", val:5620},
+  {no:"P-25641", cust:"NorthLink Freight", desc:"Repair trailer deck lashing points — MV Helliar", owner:"JM", ownerName:"J. Manson", qa:"Minimal", due:"Done", status:"complete", val:1420},
+];
+const statusLabel = {quoted:"Quoted", progress:"In Progress", qa:"QA / Inspection", complete:"Complete"};
+
+let tasks = [
+  {n:1, t:"Materials — in stock / ordered", done:true,  by:"S. Anderson", date:"02 Jul"},
+  {n:2, t:"Template threshold plate on board", done:true, by:"M. Leask", date:"03 Jul"},
+  {n:3, t:"Carry out all fabrication and fitting works", done:false},
+  {n:4, t:"Final inspection", done:false},
+];
+
+const risks = [
+  ["OKL01","Milling machine"],["OKL02","Lathe"],["OKL03","Drilling",1],["OKL04","TIG, MIG, FCAW welding"],
+  ["OKL05","Gas burning / welding"],["OKL06","Hand grinding & cutting",1],["OKL07","Band saw"],["OKL08","Guillotine",1],
+  ["OKL09","Press brake",1],["OKL10","Overhead crane"],["OKL11","Forklift",1],["OKL12","Sheet rolling"],
+  ["OKL13","Hi-ab"],["OKL14","Pickling paste"],["OKL15","Fire",1],["OKL16","Pressure testing"],
+  ["OKL17","Manual handling",1],["OKL19","Noise",1],["OKL20","Scaffolding"],["OKL21","Confined space entry"],
+  ["OKL22","Arc air gouging"],["OKL23","Scissor lift"],["OKL24","Elevated platform"],["OKL25","Working at height"],
+  ["OKL26","Working over water"],["OKL27","Threading machine"],["OKL28","Punch"],["OKL29","Pedestal grinder"],
+  ["OKL30","Pipe bender"],["OKL31","Rigging and lifting"],["OKL32","Trenches"],["OKL33","Plasma cutter"],
+  ["OKL34","Traffic"],["OKL35","Drainage systems"],["OKL37","HAV"],["OKL38","Underwater works"],
+  ["OKL39","Ring roller"],["OKL40","Notching machine"],["OKL41","Hydraulic press"],["OKL42","Aquablaster"],
+];
+
+let crew = [
+  {name:"Magnus Leask",  role:"Fabricator / welder", signed:"03 Jul · 07:58"},
+  {name:"Steven Anderson", role:"Fabricator", signed:"03 Jul · 07:58"},
+  {name:"Robbie Tait",   role:"Apprentice", signed:null},
+  {name:"Paul Wilson",   role:"Supervisor — job owner", signed:null},
+];
+
+const quote = {
+  sections:[
+    {name:"Materials & Consumables", lines:[
+      {d:"All materials as per supplier quote", r:"Estimated", q:1, u:"Lot", rate:100, mk:1},
+      {d:"Consumables as required", r:"Estimated", q:3, u:"Lot", rate:20, mk:1},
+    ]},
+    {name:"Fabrication & Welding", lines:[
+      {d:"Fabrication and welding works at LK workshop", r:"Welder / fabricator", q:60, u:"Hours", rate:65, mk:1},
+      {d:"Pricing and supervision for all works", r:"Supervisor", q:3, u:"Hours", rate:75, mk:1},
+      {d:"Site fitting works Sat / Sun", r:"Labour", q:0, u:"Hours", rate:85, mk:1},
+    ]},
+    {name:"NDT & Documentation", lines:[
+      {d:"Documentation — RAMS, training records", r:"Estimated", q:2, u:"Hours", rate:65, mk:1},
+      {d:"NDT — MPI / DPI / visual / hydrotest", r:"Estimated", q:0, u:"Lot", rate:65, mk:1},
+    ]},
+    {name:"Hire & Equipment", lines:[
+      {d:"Hire of tank entry team — 2 days", r:"3-man team", q:1, u:"Lot", rate:4125, mk:1},
+      {d:"Hire of rescue equipment", r:"Equipment", q:1, u:"Lot", rate:300, mk:1},
+    ]},
+    {name:"Transport", lines:[
+      {d:"Truck usage — OKL truck / ground works", r:"Estimated", q:0, u:"Lot", rate:100, mk:1.25},
+    ]},
+  ]
+};
+
+/* ---------------- helpers ---------------- */
+const gbp = n => "£" + n.toLocaleString("en-GB", {maximumFractionDigits:0});
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function showView(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id==="view-"+v));
+  document.querySelectorAll(".nav [data-nav]").forEach(b=>b.classList.toggle("on", b.dataset.nav===v));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll(".nav [data-nav]").forEach(b=>b.addEventListener("click", ()=>showView(b.dataset.nav)));
+
+/* ---------------- board ---------------- */
+function renderBoard(filter){
+  const tb = document.querySelector("#jobtable tbody");
+  tb.innerHTML = "";
+  jobs.filter(j=>filter==="all"||j.status===filter).forEach(j=>{
+    const tr = document.createElement("tr");
+    tr.className = "click";
+    tr.innerHTML = `
+      <td><span class="jobno num">${j.no}</span></td>
+      <td><b>${j.cust}</b><span class="desc">${j.desc}</span></td>
+      <td><span class="owner"><span class="avatar">${j.owner}</span>${j.ownerName}</span></td>
+      <td>${j.qa}</td>
+      <td class="num ${j.over?"due-over":""}">${j.due}${j.over?" ⚠":""}</td>
+      <td><span class="pill ${j.status}${j.over?" overdue":""}">${j.over?"Overdue":statusLabel[j.status]}</span></td>
+      <td class="num" style="text-align:right">${gbp(j.val)}</td>`;
+    tr.addEventListener("click", ()=>{ showView("jobcard"); });
+    tb.appendChild(tr);
+  });
+}
+document.getElementById("filters").addEventListener("click", e=>{
+  const b = e.target.closest(".fchip"); if(!b) return;
+  document.querySelectorAll(".fchip").forEach(c=>c.classList.toggle("on", c===b));
+  renderBoard(b.dataset.f);
+});
+renderBoard("all");
+
+/* ---------------- job card: tasks ---------------- */
+function renderTasks(){
+  const el = document.getElementById("tasklist");
+  el.innerHTML = "";
+  tasks.forEach((t,i)=>{
+    const row = document.createElement("div");
+    row.className = "task"+(t.done?" done":"");
+    row.innerHTML = `
+      <span class="t-num din">${i+1}</span>
+      <input type="checkbox" ${t.done?"checked":""} aria-label="Mark task complete">
+      <div class="t-body">
+        <div class="t-name">${t.t}</div>
+        <div class="t-sig">${t.done ? `<b>✓</b> ${t.by} · ${t.date}` : "Not started"}</div>
+      </div>`;
+    row.querySelector("input").addEventListener("change", ev=>{
+      t.done = ev.target.checked;
+      if(t.done){ t.by = "You"; t.date = new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short"}); }
+      renderTasks();
+    });
+    el.appendChild(row);
+  });
+  const done = tasks.filter(t=>t.done).length;
+  document.getElementById("task-count").textContent = `${done} of ${tasks.length} complete`;
+  document.getElementById("task-bar").style.width = (tasks.length? done/tasks.length*100 : 0)+"%";
+}
+function addTask(){
+  const inp = document.getElementById("newtask");
+  const v = inp.value.trim(); if(!v) return;
+  tasks.push({t:v, done:false}); inp.value = "";
+  renderTasks();
+}
+document.getElementById("newtask").addEventListener("keydown", e=>{ if(e.key==="Enter") addTask(); });
+renderTasks();
+
+/* ---------------- job card: risks ---------------- */
+function renderRisks(){
+  const g = document.getElementById("riskgrid");
+  g.innerHTML = "";
+  risks.forEach(r=>{
+    const b = document.createElement("button");
+    b.className = "rk"+(r[2]?" on":"");
+    b.setAttribute("aria-pressed", !!r[2]);
+    b.innerHTML = `<small>${r[0]}</small>${r[1]}`;
+    b.addEventListener("click", ()=>{ r[2] = r[2]?0:1; renderRisks(); });
+    g.appendChild(b);
+  });
+  const n = risks.filter(r=>r[2]).length;
+  document.getElementById("risk-count").textContent = `${n} hazard${n===1?"":"s"} selected`;
+}
+renderRisks();
+
+/* ---------------- job card: signatures ---------------- */
+function renderSigs(){
+  const el = document.getElementById("siglist");
+  el.innerHTML = "";
+  crew.forEach(c=>{
+    const initials = c.name.split(" ").map(w=>w[0]).join("");
+    const row = document.createElement("div");
+    row.className = "sig-row";
+    row.innerHTML = `
+      <span class="avatar">${initials}</span>
+      <div><div class="s-name">${c.name}</div><div class="s-role">${c.role}</div></div>
+      <div class="s-act">${c.signed
+        ? `<span class="signed">✓ Signed ${c.signed}</span>`
+        : `<button class="btn sm primary">Sign</button>`}</div>`;
+    const btn = row.querySelector("button");
+    if(btn) btn.addEventListener("click", ()=>{
+      c.signed = new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short"}) + " · " +
+                 new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+      renderSigs(); toast(c.name + " signed the toolbox talk");
+    });
+    el.appendChild(row);
+  });
+}
+renderSigs();
+
+/* ---------------- quote ---------------- */
+function lineTotal(l){ return l.q * l.rate * l.mk; }
+function renderQuote(){
+  const wrap = document.getElementById("q-sections");
+  wrap.innerHTML = "";
+  quote.sections.forEach((sec,si)=>{
+    const div = document.createElement("div");
+    div.className = "panel q-sec";
+    let rows = sec.lines.map((l,li)=>`
+      <tr data-s="${si}" data-l="${li}">
+        <td class="desc-col"><input value="${l.d.replace(/"/g,"&quot;")}" data-k="d" aria-label="Description"></td>
+        <td style="min-width:110px"><input value="${l.r}" data-k="r" aria-label="Resource"></td>
+        <td style="width:70px"><input class="n" value="${l.q}" data-k="q" inputmode="decimal" aria-label="Quantity"></td>
+        <td style="width:76px"><input value="${l.u}" data-k="u" aria-label="Unit"></td>
+        <td style="width:84px"><input class="n" value="${l.rate}" data-k="rate" inputmode="decimal" aria-label="Rate"></td>
+        <td style="width:70px"><input class="n" value="${l.mk}" data-k="mk" inputmode="decimal" aria-label="Mark-up"></td>
+        <td class="calc">${gbp(lineTotal(l))}</td>
+      </tr>`).join("");
+    const sub = sec.lines.reduce((a,l)=>a+lineTotal(l),0);
+    div.innerHTML = `
+      <div class="q-sec-head"><h3>${sec.name}</h3><span class="subtotal num">${gbp(sub)}</span></div>
+      <div class="tablewrap"><table class="q-table">
+        <thead><tr><th>Description</th><th>Resource</th><th style="text-align:right">Qty</th><th>Unit</th><th style="text-align:right">Rate</th><th style="text-align:right">Mark-up</th><th style="text-align:right">Total</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <button class="btn sm q-addline" data-add="${si}">+ Add line</button>`;
+    wrap.appendChild(div);
+  });
+  // summary
+  const sumEl = document.getElementById("q-sumlines");
+  sumEl.innerHTML = "";
+  let grand = 0;
+  quote.sections.forEach(sec=>{
+    const sub = sec.lines.reduce((a,l)=>a+lineTotal(l),0);
+    grand += sub;
+    const d = document.createElement("div");
+    d.className = "q-sumline";
+    d.innerHTML = `<span>${sec.name}</span><span class="num">${gbp(sub)}</span>`;
+    sumEl.appendChild(d);
+  });
+  document.getElementById("q-grand").textContent = gbp(grand);
+}
+document.getElementById("q-sections").addEventListener("input", e=>{
+  const tr = e.target.closest("tr[data-s]"); if(!tr) return;
+  const l = quote.sections[+tr.dataset.s].lines[+tr.dataset.l];
+  const k = e.target.dataset.k;
+  if(["q","rate","mk"].includes(k)){
+    l[k] = parseFloat(e.target.value) || 0;
+    // update this row's total + subtotals + summary without full rerender (keeps focus)
+    tr.querySelector(".calc").textContent = gbp(lineTotal(l));
+    const sec = quote.sections[+tr.dataset.s];
+    const sub = sec.lines.reduce((a,x)=>a+lineTotal(x),0);
+    tr.closest(".q-sec").querySelector(".subtotal").textContent = gbp(sub);
+    let grand = 0;
+    document.querySelectorAll("#q-sumlines .q-sumline").forEach((row,i)=>{
+      const s = quote.sections[i].lines.reduce((a,x)=>a+lineTotal(x),0);
+      row.querySelector("span:last-child").textContent = gbp(s);
+      grand += s;
+    });
+    document.getElementById("q-grand").textContent = gbp(grand);
+  } else {
+    l[k] = e.target.value;
+  }
+});
+document.getElementById("q-sections").addEventListener("click", e=>{
+  const b = e.target.closest("[data-add]"); if(!b) return;
+  quote.sections[+b.dataset.add].lines.push({d:"", r:"Estimated", q:0, u:"Lot", rate:0, mk:1});
+  renderQuote();
+});
+renderQuote();
+
+function raiseJobCard(){
+  document.getElementById("jc-no").textContent = "P-25664";
+  document.getElementById("jc-desc").textContent = "Hire of tank entry team and equipment — 2 day hire";
+  document.getElementById("jc-cust").textContent = "S&JD Robertson (North Air)";
+  document.getElementById("jc-qref").textContent = "PW1876";
+  tasks = [
+    {t:"RAMS issued and accepted", done:false},
+    {t:"Rescue equipment checked and loaded", done:false},
+    {t:"Tank entry works — day 1 (removal)", done:false},
+    {t:"Tank entry works — day 2 (refit)", done:false},
+    {t:"Final inspection & sign-off", done:false},
+  ];
+  crew = crew.map(c=>({...c, signed:null}));
+  renderTasks(); renderSigs();
+  showView("jobcard");
+  toast("Job card P-25664 raised from quote PW1876");
+}
+</script>
